@@ -1,0 +1,6 @@
+.env
+*.tar.gz
+build/memogram
+data/
+*.log
+*.pid
