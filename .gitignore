@@ -1,6 +1,6 @@
 .env
-*.tar.gz
-build/memogram
+build/
 data/
 *.log
 *.pid
+*.tar.gz

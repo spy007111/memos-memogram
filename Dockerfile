@@ -18,15 +18,12 @@ RUN curl -L -o /tmp/memos.tar.gz https://github.com/usememos/memos/releases/down
     tar -xzf /tmp/memos.tar.gz -C /usr/local/bin/ && \
     rm /tmp/memos.tar.gz
 
-# memogram 二进制文件会在构建时从 build 目录复制
-# 在 Dockerfile 同一目录下需要有 build/memogram
+# 自动下载 memogram 二进制文件
+RUN curl -L -o /app/memogram https://github.com/usememos/telegram-integration/releases/download/v0.0.1/memogram_linux_amd64 && \
+    chmod +x /app/memogram
 
 # 创建必要目录
 RUN mkdir -p /var/opt/memos /var/log/supervisor /app/data
-
-# 复制 memogram 二进制文件
-COPY build/memogram /app/memogram
-RUN chmod +x /app/memogram
 
 # 复制 supervisor 主配置（子配置由 start.sh 动态生成）
 COPY supervisor/supervisord.conf /etc/supervisor/supervisord.conf
